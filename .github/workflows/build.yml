@@ -46,6 +46,16 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back virtualscene
           disable-animations: true
           script: bash tools/device_tests.sh
+      # El APK que se publica pasa por R8: se instala y se prueba leyendo un QR con la cámara.
+      - run: ./gradlew assembleRelease
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back imagefile:${{ github.workspace }}/tools/camera_scene.jpg
+          script: bash tools/camera_test.sh
       - uses: actions/upload-artifact@v7
         if: always()
         with:

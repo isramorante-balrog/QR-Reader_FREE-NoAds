@@ -102,5 +102,10 @@ two.paste(qr("segundo").resize((w, h)), (w, 0))
 save("two_codes", two, URL, "segundo")
 save("nothing", Image.effect_noise((800, 800), 60))
 
+# Lo que "ve" la cámara del emulador en tools/camera_test.sh.
+scene = Image.effect_noise((1920, 1440), 25).point(lambda v: v * 3 // 4)
+scene.paste(qr(URL, scale=12).rotate(7, expand=True, fillcolor=120, resample=Image.BICUBIC), (680, 440))
+scene.filter(ImageFilter.GaussianBlur(1)).convert("RGB").save(Path(__file__).parent / "camera_scene.jpg", quality=90)
+
 (OUT / "expected.json").write_text(json.dumps(expected, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(expected), "imágenes")

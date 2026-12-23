@@ -1,0 +1,41 @@
+# Lector QR · gratis y sin anuncios
+
+Lector de códigos QR y de barras para Android. Abre directo en la cámara, lee y ya.
+
+- **Sin anuncios, sin cuentas, sin rastreo.** La app ni siquiera pide permiso de internet, así que no puede mandar nada a ningún lado.
+- **Funciona siempre.** Todo se lee dentro del teléfono, sin conexión y sin depender de Google Play Services.
+- **Nunca abre un enlace por su cuenta.** Primero te enseña el sitio real y te avisa si la dirección parece disfrazada.
+- **Código libre**, licencia [MIT](LICENSE).
+
+[**Descargar el APK**](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) · Android 6.0 o más nuevo
+
+## Qué hace
+
+| Función | Detalle |
+|---|---|
+| Cámara | Lectura continua, linterna, zoom con dos dedos y enfoque al tocar |
+| Imágenes | Lee desde la galería, o usa *Compartir* en una captura y elige Lector QR |
+| Códigos | QR, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, Code 39, Code 93, ITF, Codabar y DataBar |
+| Acciones | Abrir enlaces, conectar a Wi-Fi, guardar contactos y eventos, llamar, escribir, ver en el mapa y buscar productos |
+| Historial | Sin límite, solo en tu teléfono. Mantén presionado un código para borrarlo |
+| Idiomas | Español e inglés |
+
+La conexión directa a Wi-Fi necesita Android 11 o más nuevo. En versiones anteriores, y en redes WEP o empresariales, la app copia la contraseña y abre los ajustes de Wi-Fi.
+
+## Compilar
+
+```powershell
+git clone https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds.git
+Set-Location QR-Reader_FREE-NoAds
+./gradlew testDebugUnitTest assembleDebug
+```
+
+Requiere JDK 17 o más nuevo y el SDK de Android. El [runbook](docs/RUNBOOK.md) explica paso a paso cómo instalar, compilar, firmar y publicar.
+
+## English
+
+Free, open source QR and barcode reader for Android. No ads, no tracking and no internet permission: everything is decoded on the device. Download the APK from [Releases](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest).
+
+## Créditos
+
+[zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) y [AndroidX CameraX](https://developer.android.com/jetpack/androidx/releases/camera), ambos con licencia Apache 2.0. Los iconos de los botones son de [Material Icons](https://github.com/google/material-design-icons), Apache 2.0.

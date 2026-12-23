@@ -122,7 +122,7 @@ $ApkSigner = Get-ChildItem "$env:ANDROID_HOME/build-tools" -Recurse -Include apk
 & $ApkSigner.FullName verify --print-certs $Apk
 ```
 
-Resultado esperado: una línea `certificate SHA-256 digest:` igual a la de la versión anterior.
+Resultado esperado: una línea `certificate SHA-256 digest:` igual a la de la versión anterior: `9eca66f5d692ab95860cd7f5fae99a7b83e7fb64aa9e235459721433365dec30`.
 
 > **STOP & VERIFY:** si el archivo se llama `app-release-unsigned.apk`, falta la llave. Si la huella cambió, estás usando otra llave. En ambos casos no publiques.
 
@@ -141,21 +141,36 @@ Get-ChildItem dist
 
 Resultado esperado: el APK y `SHA256SUMS.txt`.
 
-> **STOP & VERIFY:** instala `dist/$Name` en tu teléfono con `adb install -r` y lee un código antes de publicar.
+Escribe las novedades en `docs/releases/v$Version.md` y revísalas:
+
+```powershell
+Get-Content "docs/releases/v$Version.md"
+```
+
+> **STOP & VERIFY:** confirma que las notas son de esta versión, e instala `dist/$Name` en tu teléfono con `adb install -r` y lee un código antes de publicar.
 
 **5.2 Publicar**
 
 ```powershell
-gh release create "v$Version" "dist/$Name" dist/SHA256SUMS.txt --title "Lector QR $Version" --generate-notes
+gh release create "v$Version" "dist/$Name" dist/SHA256SUMS.txt --title "Lector QR $Version" --notes-file "docs/releases/v$Version.md"
 ```
 
 | Parámetro | Significado |
 |---|---|
 | `"v$Version"` | Etiqueta que se crea en GitHub |
 | `--title` | Título visible |
-| `--generate-notes` | Escribe las notas a partir de los cambios |
+| `--notes-file` | Archivo con las novedades de la versión |
 
 Resultado esperado: la dirección de la versión nueva.
+
+**5.3 Corregir las notas de una versión ya publicada**
+
+```powershell
+gh release edit "v$Version" --notes-file "docs/releases/v$Version.md"
+gh release view "v$Version"
+```
+
+Resultado esperado: las notas nuevas. El APK y la etiqueta no cambian.
 
 ## Fase 6. Retirar una versión
 

@@ -8,7 +8,7 @@
     <string name="history">History</string>
     <string name="close">Close</string>
     <string name="back">Back</string>
-    <string name="camera_needed">The camera is only used to read codes. Nothing is recorded and nothing leaves your phone.</string>
+    <string name="camera_needed">The camera is only used to read codes. Nothing is recorded and no image leaves your phone.</string>
     <string name="allow_camera">Allow camera</string>
     <string name="open_settings">Open settings</string>
     <string name="camera_error">The camera could not be opened. Close other apps that use it and try again.</string>
@@ -52,4 +52,11 @@
     <string name="delete_question">Delete this code?</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
+    <string name="about">About and updates</string>
+    <string name="update_available">Version %1$s is available. Tap to download it</string>
+    <string name="update_dismiss">Skip this version</string>
+    <string name="update_automatic">Check for new versions automatically</string>
+    <string name="update_check">Check now</string>
+    <string name="update_none">You have the latest version</string>
+    <string name="update_failed">Could not check. Try again when you are online</string>
 </resources>

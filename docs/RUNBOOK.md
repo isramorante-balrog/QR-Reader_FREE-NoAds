@@ -163,6 +163,10 @@ gh release create "v$Version" "dist/$Name" dist/SHA256SUMS.txt --title "Lector Q
 
 Resultado esperado: la dirección de la versión nueva.
 
+Los teléfonos con la 1.1.0 o más nueva avisan de ella en un día o menos. El aviso sale de la etiqueta, así que usa siempre números, como `v1.2.0`.
+
+> **STOP & VERIFY:** abre la [página de la versión](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) y confirma que el APK está adjunto. Si falta, la app mandaría a la gente a una página sin descarga.
+
 **5.3 Corregir las notas de una versión ya publicada**
 
 ```powershell

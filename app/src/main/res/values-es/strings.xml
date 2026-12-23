@@ -8,7 +8,7 @@
     <string name="history">Historial</string>
     <string name="close">Cerrar</string>
     <string name="back">Atrás</string>
-    <string name="camera_needed">La cámara solo se usa para leer códigos. No se graba nada y nada sale de tu teléfono.</string>
+    <string name="camera_needed">La cámara solo se usa para leer códigos. No se graba nada y ninguna imagen sale de tu teléfono.</string>
     <string name="allow_camera">Permitir cámara</string>
     <string name="open_settings">Abrir ajustes</string>
     <string name="camera_error">No se pudo abrir la cámara. Cierra otras apps que la usen e intenta de nuevo.</string>
@@ -52,4 +52,11 @@
     <string name="delete_question">¿Borrar este código?</string>
     <string name="delete">Borrar</string>
     <string name="cancel">Cancelar</string>
+    <string name="about">Acerca de y actualizaciones</string>
+    <string name="update_available">Ya salió la versión %1$s. Toca para bajarla</string>
+    <string name="update_dismiss">Omitir esta versión</string>
+    <string name="update_automatic">Buscar versiones nuevas automáticamente</string>
+    <string name="update_check">Buscar ahora</string>
+    <string name="update_none">Ya tienes la versión más nueva</string>
+    <string name="update_failed">No se pudo revisar. Intenta de nuevo con conexión</string>
 </resources>

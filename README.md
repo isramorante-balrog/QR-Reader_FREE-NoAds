@@ -2,7 +2,7 @@
 
 Lector de códigos QR y de barras para Android. Abre directo en la cámara, lee y ya.
 
-- **Sin anuncios, sin cuentas, sin rastreo.** La app ni siquiera pide permiso de internet, así que no puede mandar nada a ningún lado.
+- **Sin anuncios, sin cuentas, sin rastreo.** Lo que lees se queda en tu teléfono. La app solo usa internet para saber si hay una versión nueva, y se puede apagar.
 - **Funciona siempre.** Todo se lee dentro del teléfono, sin conexión y sin depender de Google Play Services.
 - **Nunca abre un enlace por su cuenta.** Primero te enseña el sitio real y te avisa si la dirección parece disfrazada.
 - **Código libre**, licencia [MIT](LICENSE).
@@ -17,7 +17,7 @@ Lector de códigos QR y de barras para Android. Abre directo en la cámara, lee 
 
 ## Cómo se instala
 
-1. Baja `lector-qr-1.0.0.apk` desde el navegador del teléfono y ábrelo.
+1. Baja el [APK más nuevo](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) desde el navegador del teléfono y ábrelo.
 2. Si Android lo pide, permite instalar desde esa fuente. Sale porque la app no viene de Play Store.
 3. Abre Lector QR y acepta el permiso de cámara.
 
@@ -32,13 +32,16 @@ Las novedades de cada versión están en [docs/releases](docs/releases).
 | Códigos | QR, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, Code 39, Code 93, ITF, Codabar y DataBar |
 | Acciones | Abrir enlaces, conectar a Wi-Fi, guardar contactos y eventos, llamar, escribir, ver en el mapa y buscar productos |
 | Historial | Sin límite, solo en tu teléfono. Mantén presionado un código para borrarlo |
+| Actualizaciones | Revisa una vez al día y avisa si hay versión nueva. Tú decides si la bajas |
 | Idiomas | Español e inglés |
 
 La conexión directa a Wi-Fi necesita Android 11 o más nuevo. En versiones anteriores, y en redes WEP o empresariales, la app copia la contraseña y abre los ajustes de Wi-Fi.
 
 ## Permisos y privacidad
 
-La app solo pide la **cámara**, y puedes negarla y leer desde imágenes. No pide internet, ubicación, contactos ni archivos. Las fotos se eligen con el selector de Android, así que la app solo ve la que tú escoges. El historial vive en el teléfono, no entra en el respaldo en la nube y se borra al desinstalar.
+La app solo te pide la **cámara**, y puedes negarla y leer desde imágenes. No pide ubicación, contactos ni archivos. Las fotos se eligen con el selector de Android, así que la app solo ve la que tú escoges. El historial vive en el teléfono, no entra en el respaldo en la nube y se borra al desinstalar.
+
+Desde la 1.1.0 también tiene permiso de **internet**, con un solo uso: al abrirla, como máximo una vez al día, pregunta a GitHub cuál es la última versión. No manda códigos, historial ni datos del teléfono, aunque GitHub ve la dirección IP, como en cualquier visita a una página. Se apaga en el botón **ⓘ** de la pantalla principal, y todo lo demás funciona igual sin conexión. El código está en [`Updates.kt`](app/src/main/kotlin/io/github/isramorantebalrog/qrreader/Updates.kt).
 
 Cuando tocas un botón como *Abrir* o *Buscar en la web*, el contenido pasa a la app que lo abre, por ejemplo tu navegador.
 
@@ -50,6 +53,7 @@ Cuando tocas un botón como *Abrir* o *Buscar en la web*, el contenido pasa a la
 | Dice que no se pudo abrir la cámara | Cierra otras apps que la usen y toca *Reintentar* |
 | Negaste el permiso de cámara | Toca el botón que aparece en pantalla para permitirla o abrir los ajustes |
 | Un código no vuelve a aparecer al cerrarlo | Es a propósito mientras siga enfrente. Apunta a otro lado un momento y regresa |
+| No avisa de una versión nueva | Toca **ⓘ** y luego *Buscar ahora*. La 1.0.0 no trae avisos: hay que bajar la versión nueva a mano |
 | Android no deja actualizar | El APK está firmado con otra llave. Baja el de [Releases](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) |
 
 Huella SHA-256 del certificado con el que se firma la app:
@@ -67,7 +71,7 @@ Requiere JDK 17 o más nuevo y el SDK de Android. El [runbook](docs/RUNBOOK.md) 
 
 ## English
 
-Free, open source QR and barcode reader for Android. No ads, no tracking and no internet permission: everything is decoded on the device. Download the APK from [Releases](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest).
+Free, open source QR and barcode reader for Android. No ads and no tracking: everything is decoded on the device. The internet is only used to check for a new version once a day, and you can turn that off. Download the APK from [Releases](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest).
 
 ## Créditos
 

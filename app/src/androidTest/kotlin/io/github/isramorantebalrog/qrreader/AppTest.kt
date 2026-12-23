@@ -2,6 +2,7 @@ package io.github.isramorantebalrog.qrreader
 
 import android.Manifest
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Environment
@@ -30,7 +31,13 @@ class AppTest {
     fun setUp() {
         device.executeShellCommand("pm grant ${app.packageName} ${Manifest.permission.CAMERA}")
         History.get(app).clear()
+        updatePrefs().edit().clear().putBoolean("automatic", false).commit()
     }
+
+    private fun updatePrefs() = app.getSharedPreferences("updates", Context.MODE_PRIVATE)
+
+    private fun openApp() =
+        app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
 
     private fun id(name: String) = By.res(app.packageName, name)
     private fun find(name: String) =
@@ -66,10 +73,10 @@ class AppTest {
     }
 
     @Test
-    fun requestsNoInternet() {
+    fun requestsOnlyCameraAndInternet() {
         val info = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
         val system = info.requestedPermissions.orEmpty().filter { it.startsWith("android.permission.") }
-        assertEquals(listOf(Manifest.permission.CAMERA), system)
+        assertEquals(setOf(Manifest.permission.CAMERA, Manifest.permission.INTERNET), system.toSet())
     }
 
     @Test
@@ -127,5 +134,42 @@ class AppTest {
         assertEquals(null, device.findObject(id("panel")))
         shareImage("ean13")
         assertEquals("7501031311309", find("title").text)
+    }
+
+    @Test
+    fun findsTheLatestPublishedVersion() {
+        val latest = Updates.fetchLatest()
+        assertNotNull("GitHub no contestó con una versión", latest)
+        assertTrue(latest!!, Updates.isNewer(latest, "0.9"))
+    }
+
+    @Test
+    fun checksOnItsOwnWhenOpened() {
+        updatePrefs().edit().clear().commit()
+        openApp()
+        find("gallery")
+        repeat(30) {
+            if (updatePrefs().contains("latest")) return
+            Thread.sleep(500)
+        }
+        throw AssertionError("No revisó si hay versión nueva")
+    }
+
+    @Test
+    fun announcesNewVersionUntilSkipped() {
+        updatePrefs().edit().putString("latest", "99.1").commit()
+        openApp()
+        assertTrue(find("update_text").text.contains("99.1"))
+        screenshot("8-version-nueva")
+        find("update_close").click()
+        assertTrue(device.wait(Until.gone(id("update_text")), 5_000))
+        openApp()
+        find("gallery")
+        Thread.sleep(1_000)
+        assertEquals(null, device.findObject(id("update_text")))
+        find("about").click()
+        assertTrue(device.wait(Until.hasObject(By.checkable(true)), 5_000))
+        screenshot("9-acerca-de")
+        device.pressBack()
     }
 }

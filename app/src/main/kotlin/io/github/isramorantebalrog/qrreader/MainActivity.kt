@@ -34,6 +34,7 @@ import androidx.camera.view.LifecycleCameraController
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -45,6 +46,7 @@ import java.util.concurrent.ExecutionException
 class MainActivity : ComponentActivity() {
     private var camera: LifecycleCameraController? = null
     private var shown: Scan? = null
+    private val updates by lazy { Updates(this) }
 
     /** Mientras hay un resultado o una imagen en proceso, los cuadros de la cámara se ignoran. */
     @Volatile
@@ -84,6 +86,12 @@ class MainActivity : ComponentActivity() {
         findViewById<View>(R.id.torch).setOnClickListener {
             camera?.let { it.enableTorch(it.torchState.value != TorchState.ON) }
         }
+        findViewById<View>(R.id.about).setOnClickListener { showAbout() }
+        findViewById<View>(R.id.update).setOnClickListener { openDownloads() }
+        findViewById<View>(R.id.update_close).setOnClickListener {
+            updates.pending?.let(updates::dismiss)
+            showUpdate()
+        }
         findViewById<View>(R.id.scrim).setOnClickListener { hideResult() }
         findViewById<View>(R.id.close).setOnClickListener { hideResult() }
         onBackPressedDispatcher.addCallback(this, closePanel)
@@ -108,6 +116,8 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         // El permiso pudo cambiar en Ajustes.
         if (camera == null && hasCameraPermission()) startCamera()
+        showUpdate()
+        updates.checkDaily { runOnUiThread { if (!isDestroyed) showUpdate() } }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -308,6 +318,40 @@ class MainActivity : ComponentActivity() {
         worker.execute {
             lastSeen = SystemClock.elapsedRealtime()
             paused = false
+        }
+    }
+
+    // --- Versiones nuevas ---
+
+    private fun showUpdate() {
+        val version = updates.pending
+        findViewById<View>(R.id.update).isVisible = version != null
+        if (version != null) {
+            findViewById<TextView>(R.id.update_text).text = getString(R.string.update_available, version)
+        }
+    }
+
+    private fun openDownloads() = launch(Intent(Intent.ACTION_VIEW, Updates.PAGE.toUri()))
+
+    private fun showAbout() {
+        AlertDialog.Builder(this)
+            .setTitle("${getString(R.string.app_name)} ${updates.installed}")
+            .setMultiChoiceItems(arrayOf(getString(R.string.update_automatic)), booleanArrayOf(updates.automatic)) { _, _, on ->
+                updates.automatic = on
+            }
+            .setPositiveButton(R.string.close, null)
+            .setNeutralButton(R.string.update_check) { _, _ -> checkNow() }
+            .show()
+    }
+
+    private fun checkNow() = updates.check { latest ->
+        runOnUiThread {
+            if (isDestroyed) return@runOnUiThread
+            when {
+                latest == null -> toast(R.string.update_failed)
+                Updates.isNewer(latest, updates.installed) -> openDownloads()
+                else -> toast(R.string.update_none)
+            }
         }
     }
 

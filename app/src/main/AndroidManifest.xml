@@ -4,8 +4,8 @@
 
     <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- Sin internet: aunque una librería lo pidiera, aquí se elimina. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Solo para saber si hay una versión nueva. Ver Updates.kt. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />

@@ -7,7 +7,7 @@ Lector de códigos QR y de barras para Android. Abre directo en la cámara, lee 
 - **Nunca abre un enlace por su cuenta.** Primero te enseña el sitio real y te avisa si la dirección parece disfrazada.
 - **Código libre**, licencia [MIT](LICENSE).
 
-[**Descargar el APK**](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) · Android 6.0 o más nuevo
+[**Descargar el APK**](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) · Android 7.0 o más nuevo
 
 ## Qué hace
 

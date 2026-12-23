@@ -14,6 +14,15 @@ signer=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
 "$signer" sign --ks "$OUT/debug.jks" --ks-pass pass:android --out "$OUT/release-debugkey.apk" "$apk"
 rm "$OUT/debug.jks"
 
+# "Arrancó" no significa listo: el almacenamiento y el launcher tardan más.
+adb shell settings put global hide_error_dialogs 1
+for _ in $(seq 60); do
+  adb shell 'mkdir -p /sdcard/Pictures && dumpsys window | grep -q "mCurrentFocus=.*[Ll]auncher"' && break
+  sleep 3
+done
+sleep 20
+adb shell dumpsys window | grep mCurrentFocus || true
+
 adb uninstall "$APP" >/dev/null 2>&1 || true
 adb install "$OUT/release-debugkey.apk"
 adb shell pm grant "$APP" android.permission.CAMERA

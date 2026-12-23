@@ -36,5 +36,10 @@ adb logcat -d > "$OUT/logcat.txt"
 if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt" && grep -A3 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "$APP"; then
   echo "La app se cerró sola"; exit 1
 fi
-[ "$found" = yes ] || { echo "La cámara no leyó el código"; exit 1; }
+if [ "$found" != yes ]; then
+  echo "La cámara no leyó el código"
+  adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' || true
+  grep -iE "camera|zxing|$APP" "$OUT/logcat.txt" | tail -80
+  exit 1
+fi
 echo "La cámara leyó el código"

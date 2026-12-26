@@ -53,14 +53,28 @@ class Updates(private val context: Context) {
     }
 
     companion object {
+        /** El primer nombre del repositorio. GitHub lleva al actual, así que sirve antes y después de renombrarlo. */
         const val PAGE = "https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest"
+        private const val SITE = "https://github.com/"
         private const val DAY_MILLIS = 24 * 60 * 60 * 1000L
         private const val TIMEOUT_MILLIS = 10_000
         private val TAG = Regex("/releases/tag/v?(\\d{1,6}(?:\\.\\d{1,6}){0,3})$")
 
         @Throws(IOException::class)
         fun fetchLatest(): String? {
-            val connection = URL(PAGE).openConnection() as HttpURLConnection
+            var page = PAGE
+            // Si el repositorio cambió de nombre, la primera respuesta lleva al nuevo y la segunda a la versión.
+            repeat(3) {
+                val location = redirectOf(page) ?: return null
+                versionIn(location)?.let { return it }
+                if (!location.startsWith(SITE)) return null
+                page = location
+            }
+            return null
+        }
+
+        private fun redirectOf(page: String): String? {
+            val connection = URL(page).openConnection() as HttpURLConnection
             try {
                 connection.requestMethod = "HEAD"
                 connection.instanceFollowRedirects = false
@@ -68,7 +82,7 @@ class Updates(private val context: Context) {
                 connection.readTimeout = TIMEOUT_MILLIS
                 // El valor por defecto incluye el modelo del teléfono.
                 connection.setRequestProperty("User-Agent", "QR-Reader")
-                return versionIn(connection.getHeaderField("Location"))
+                return connection.getHeaderField("Location")
             } finally {
                 connection.disconnect()
             }

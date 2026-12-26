@@ -1,4 +1,4 @@
-# Lector QR · gratis y sin anuncios
+# ElfEyes QR · gratis y sin anuncios
 
 Lector de códigos QR y de barras para Android. Abre directo en la cámara, lee y ya.
 
@@ -7,7 +7,7 @@ Lector de códigos QR y de barras para Android. Abre directo en la cámara, lee 
 - **Nunca abre un enlace por su cuenta.** Primero te enseña el sitio real y te avisa si la dirección parece disfrazada.
 - **Código libre**, licencia [MIT](LICENSE).
 
-[**Descargar el APK**](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) · Android 7.0 o más nuevo
+[**Descargar el APK**](https://github.com/isramorante-balrog/ElfEyes-QR/releases/latest) · Android 7.0 o más nuevo
 
 <p>
   <img src="docs/img/resultado.png" width="220" alt="Resultado de un enlace con los botones Abrir, Copiar y Compartir">
@@ -17,9 +17,9 @@ Lector de códigos QR y de barras para Android. Abre directo en la cámara, lee 
 
 ## Cómo se instala
 
-1. Baja el [APK más nuevo](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) desde el navegador del teléfono y ábrelo.
+1. Baja el [APK más nuevo](https://github.com/isramorante-balrog/ElfEyes-QR/releases/latest) desde el navegador del teléfono y ábrelo.
 2. Si Android lo pide, permite instalar desde esa fuente. Sale porque la app no viene de Play Store.
-3. Abre Lector QR y acepta el permiso de cámara.
+3. Abre ElfEyes QR y acepta el permiso de cámara.
 
 Las novedades de cada versión están en [docs/releases](docs/releases).
 
@@ -28,7 +28,7 @@ Las novedades de cada versión están en [docs/releases](docs/releases).
 | Función | Detalle |
 |---|---|
 | Cámara | Lectura continua, linterna, zoom con dos dedos y enfoque al tocar |
-| Imágenes | Lee desde la galería, o usa *Compartir* en una captura y elige Lector QR |
+| Imágenes | Lee desde la galería, o usa *Compartir* en una captura y elige ElfEyes QR |
 | Códigos | QR, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, Code 39, Code 93, ITF, Codabar y DataBar |
 | Acciones | Abrir enlaces, conectar a Wi-Fi, guardar contactos y eventos, llamar, escribir, ver en el mapa y buscar productos |
 | Historial | Sin límite, solo en tu teléfono. Mantén presionado un código para borrarlo |
@@ -54,7 +54,7 @@ Cuando tocas un botón como *Abrir* o *Buscar en la web*, el contenido pasa a la
 | Negaste el permiso de cámara | Toca el botón que aparece en pantalla para permitirla o abrir los ajustes |
 | Un código no vuelve a aparecer al cerrarlo | Es a propósito mientras siga enfrente. Apunta a otro lado un momento y regresa |
 | No avisa de una versión nueva | Toca **ⓘ** y luego *Buscar ahora*. La 1.0.0 no trae avisos: hay que bajar la versión nueva a mano |
-| Android no deja actualizar | El APK está firmado con otra llave. Baja el de [Releases](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) |
+| Android no deja actualizar | El APK está firmado con otra llave. Baja el de [Releases](https://github.com/isramorante-balrog/ElfEyes-QR/releases/latest) |
 
 Huella SHA-256 del certificado con el que se firma la app:
 `9eca66f5d692ab95860cd7f5fae99a7b83e7fb64aa9e235459721433365dec30`
@@ -62,8 +62,8 @@ Huella SHA-256 del certificado con el que se firma la app:
 ## Compilar
 
 ```powershell
-git clone https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds.git
-Set-Location QR-Reader_FREE-NoAds
+git clone https://github.com/isramorante-balrog/ElfEyes-QR.git
+Set-Location ElfEyes-QR
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
@@ -71,8 +71,10 @@ Requiere JDK 17 o más nuevo y el SDK de Android. El [runbook](docs/RUNBOOK.md) 
 
 ## English
 
-Free, open source QR and barcode reader for Android. No ads and no tracking: everything is decoded on the device. The internet is only used to check for a new version once a day, and you can turn that off. Download the APK from [Releases](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest).
+Free, open source QR and barcode reader for Android. No ads and no tracking: everything is decoded on the device. The internet is only used to check for a new version once a day, and you can turn that off. Download the APK from [Releases](https://github.com/isramorante-balrog/ElfEyes-QR/releases/latest).
 
 ## Créditos
+
+Hasta la versión 1.1 la app se llamó Lector QR (QR Reader en inglés).
 
 [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) y [AndroidX CameraX](https://developer.android.com/jetpack/androidx/releases/camera), ambos con licencia Apache 2.0. Los iconos de los botones son de [Material Icons](https://github.com/google/material-design-icons), Apache 2.0.

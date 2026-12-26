@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">QR Reader</string>
+    <string name="app_name">ElfEyes QR</string>
     <string name="read_code">Read QR code</string>
     <string name="hint">Point at a code</string>
     <string name="gallery">Read from an image</string>

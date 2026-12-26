@@ -1,4 +1,4 @@
-# Runbook de Lector QR
+# Runbook de ElfEyes QR
 
 Todos los comandos son para **PowerShell 7 (`pwsh`)** y funcionan en Windows, macOS y Linux. Ejecuta las fases en orden. Cada paso que publica o borra algo va solo y después de una verificación.
 
@@ -17,20 +17,20 @@ Para usar la app basta la fase 1.
 
 **1.1 Desde el teléfono**
 
-1. Abre [Releases](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) en el navegador del teléfono y baja el archivo `.apk`.
+1. Abre [Releases](https://github.com/isramorante-balrog/ElfEyes-QR/releases/latest) en el navegador del teléfono y baja el archivo `.apk`.
 2. Ábrelo. La primera vez Android pide permitir la instalación desde el navegador: *Ajustes*, *Permitir de esta fuente*.
 3. Si Play Protect avisa que no conoce la app, elige *Más detalles* y luego *Instalar de todas formas*. Sale porque la app no viene de Play Store.
 
-Resultado esperado: aparece **Lector QR** entre tus apps. Al abrirlo pide permiso de cámara y empieza a leer.
+Resultado esperado: aparece **ElfEyes QR** entre tus apps. Al abrirlo pide permiso de cámara y empieza a leer.
 
 **1.2 Desde la computadora (opcional)**
 
 Necesitas [GitHub CLI](https://cli.github.com) y `adb`, con la depuración USB activada en el teléfono.
 
 ```powershell
-$Repo   = 'isramorante-balrog/QR-Reader_FREE-NoAds'
-$Tag    = 'v1.0.0'
-$Folder = Join-Path $HOME 'Downloads' "lector-qr-$Tag"
+$Repo   = 'isramorante-balrog/ElfEyes-QR'
+$Tag    = 'v1.2.0'
+$Folder = Join-Path $HOME 'Downloads' "elfeyes-qr-$Tag"
 gh release download $Tag --repo $Repo --dir $Folder
 $Apk      = Get-ChildItem $Folder -Filter *.apk | Select-Object -First 1
 $Expected = (Get-Content "$Folder/SHA256SUMS.txt").Split(' ')[0]
@@ -58,8 +58,8 @@ adb install -r $Apk.FullName
 Necesitas JDK 17 o más nuevo, y el SDK de Android con `platforms;android-37.0` y `build-tools;36.0.0`. Android Studio instala ambos.
 
 ```powershell
-git clone https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds.git
-Set-Location QR-Reader_FREE-NoAds
+git clone https://github.com/isramorante-balrog/ElfEyes-QR.git
+Set-Location ElfEyes-QR
 $env:ANDROID_HOME
 ```
 
@@ -111,7 +111,7 @@ QR_KEY_ALIAS=lector-qr
 
 **4.2 Subir la versión**
 
-En `app/build.gradle.kts` aumenta `versionCode` en 1 y cambia `versionName`, por ejemplo a `1.0.1`. Android rechaza una actualización con un `versionCode` menor.
+En `app/build.gradle.kts` aumenta `versionCode` en 1 y cambia `versionName`, por ejemplo a `1.2.1`. Android rechaza una actualización con un `versionCode` menor.
 
 **4.3 Compilar y revisar la firma**
 
@@ -131,8 +131,8 @@ Resultado esperado: una línea `certificate SHA-256 digest:` igual a la de la ve
 **5.1 Preparar los archivos (no publica)**
 
 ```powershell
-$Version = '1.0.1'
-$Name    = "lector-qr-$Version.apk"
+$Version = '1.2.1'
+$Name    = "elfeyes-qr-$Version.apk"
 New-Item -ItemType Directory -Path dist -Force | Out-Null
 Copy-Item $Apk "dist/$Name"
 "$((Get-FileHash "dist/$Name" -Algorithm SHA256).Hash.ToLower())  $Name" | Set-Content dist/SHA256SUMS.txt
@@ -152,7 +152,7 @@ Get-Content "docs/releases/v$Version.md"
 **5.2 Publicar**
 
 ```powershell
-gh release create "v$Version" "dist/$Name" dist/SHA256SUMS.txt --title "Lector QR $Version" --notes-file "docs/releases/v$Version.md"
+gh release create "v$Version" "dist/$Name" dist/SHA256SUMS.txt --title "ElfEyes QR $Version" --notes-file "docs/releases/v$Version.md"
 ```
 
 | Parámetro | Significado |
@@ -163,9 +163,9 @@ gh release create "v$Version" "dist/$Name" dist/SHA256SUMS.txt --title "Lector Q
 
 Resultado esperado: la dirección de la versión nueva.
 
-Los teléfonos con la 1.1.0 o más nueva avisan de ella en un día o menos. El aviso sale de la etiqueta, así que usa siempre números, como `v1.2.0`.
+Los teléfonos con la 1.1.0 o más nueva avisan de ella en un día o menos. El aviso sale de la etiqueta, así que usa siempre números, como `v1.2.1`.
 
-> **STOP & VERIFY:** abre la [página de la versión](https://github.com/isramorante-balrog/QR-Reader_FREE-NoAds/releases/latest) y confirma que el APK está adjunto. Si falta, la app mandaría a la gente a una página sin descarga.
+> **STOP & VERIFY:** abre la [página de la versión](https://github.com/isramorante-balrog/ElfEyes-QR/releases/latest) y confirma que el APK está adjunto. Si falta, la app mandaría a la gente a una página sin descarga.
 
 **5.3 Corregir las notas de una versión ya publicada**
 
@@ -181,7 +181,7 @@ Resultado esperado: las notas nuevas. El APK y la etiqueta no cambian.
 **6.1 Ver qué se va a borrar**
 
 ```powershell
-$Tag = 'v1.0.1'
+$Tag = 'v1.2.1'
 gh release view $Tag
 ```
 
